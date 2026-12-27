@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form: training, food and health tracker for Android</title>
+<meta name="description" content="A free Android app for workouts, meals and health. No ads, no accounts, no tracking. Your data stays in plain files on your phone. In English and Persian.">
+<meta property="og:title" content="Form: training, food and health">
+<meta property="og:description" content="A free Android tracker. No ads, no accounts, no tracking.">
+<meta property="og:image" content="https://thehhr.github.io/FormApp/assets/og-banner.jpg?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Form, a training, food and health tracker for Android">
+<meta property="og:url" content="https://thehhr.github.io/FormApp/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="canonical" href="https://thehhr.github.io/FormApp/">
+<link rel="alternate" hreflang="en" href="https://thehhr.github.io/FormApp/?lang=en">
+<link rel="alternate" hreflang="fa" href="https://thehhr.github.io/FormApp/?lang=fa">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<script>
+// Language: the link (?lang=fa), then the last choice, then the browser's.
+var LANG = new URLSearchParams(location.search).get("lang");
+try { LANG = LANG || localStorage.getItem("lang"); } catch (e) {}
+LANG = (LANG || navigator.language || "en").slice(0, 2) === "fa" ? "fa" : "en";
+document.documentElement.lang = LANG; document.documentElement.dir = LANG === "fa" ? "rtl" : "ltr";
+</script>
+<style>
+  /* Form's dark scheme with its blue accent. Fonts are served from here: no third-party requests. */
+  @font-face { font-family: "Space Grotesk"; src: url(assets/fonts/space-grotesk.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+  @font-face { font-family: Vazirmatn; src: url(assets/fonts/vazirmatn.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root {
+    color-scheme: dark;
+    --accent: #0a84ff; --on-accent: #fff; --accent-ink: #79b8ff;
+    --accent-container: #0f2742; --on-accent-container: #b9dcff; --liquid: #143a63;
+    --bg: #0a0b0d; --card: #15161a; --card-high: #1c1d22; --card-highest: #26272c;
+    --border: #26272c; --text: #f5f5f2; --muted: #a6a7a0;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --body: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --spring: cubic-bezier(.34, 1.36, .64, 1);
+  }
+  :lang(fa) { --display: Vazirmatn, system-ui, sans-serif; --body: Vazirmatn, system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { background: var(--bg); color: var(--text); font: 17px/1.6 var(--body); overflow-x: hidden; }
+  :lang(fa) body { line-height: 1.85; }
+  a { color: var(--accent-ink); text-decoration: none; }
+  :focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+  h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.02; letter-spacing: -.035em; }
+  h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.12; letter-spacing: -.025em; }
+  :lang(fa) h1, :lang(fa) h2, :lang(fa) h3 { letter-spacing: 0; }
+  :lang(fa) h1 { line-height: 1.35; font-size: clamp(36px, 5vw, 56px); }
+  :lang(fa) h2 { line-height: 1.45; }
+  section { padding: 88px 0 0; }
+  .sub { color: var(--muted); max-width: 34em; margin-top: 12px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(10,11,13,.86); backdrop-filter: blur(14px); }
+  .nav-in { display: flex; align-items: center; gap: 6px; padding-block: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 700 20px var(--display); margin-inline-end: auto; }
+  .brand img { width: 34px; height: 34px; }
+  .nav-link { color: var(--muted); padding: 10px 14px; border-radius: 999px; font-size: 15px; transition: background .2s, color .2s; }
+  .nav-link:hover { color: var(--text); background: var(--card-high); }
+  .nav-link svg { display: block; }
+  .lang { display: flex; gap: 2px; margin-inline: 6px; }
+  .lang button { font: 600 14px/1 var(--body); color: var(--muted); background: var(--card-high); border: 0; min-height: 40px; min-width: 46px; padding: 0 14px; border-radius: 8px; cursor: pointer; transition: border-radius .3s var(--spring), background .2s, color .2s; }
+  .lang button:first-child { border-start-start-radius: 20px; border-end-start-radius: 20px; }
+  .lang button:last-child { border-start-end-radius: 20px; border-end-end-radius: 20px; font-family: Vazirmatn, sans-serif; }
+  .lang button[aria-pressed=true] { background: var(--accent-container); color: var(--on-accent-container); border-radius: 20px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 11px 22px; font: 600 15px/1.4 var(--body); transition: transform .25s var(--spring), border-radius .25s var(--spring), filter .2s; }
+  .btn:hover { filter: brightness(1.12); }
+  .btn:active { transform: scale(.96); border-radius: 14px; }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-tonal { background: var(--accent-container); color: var(--on-accent-container); }
+  .btn-lg { padding: 16px 30px; font-size: 17px; }
+
+  /* The page's one image is the app's: a level that rises, drawn as the wave from its cards and its logo. */
+  .wave { position: absolute; left: 0; bottom: 0; width: 200%; height: var(--level, 45%); fill: var(--liquid); animation: drift 16s linear infinite; }
+  @keyframes drift { to { transform: translateX(-50%); } }
+
+  .hero { position: relative; background: var(--accent-container); overflow: hidden; border-radius: 0 0 48px 48px; }
+  .hero .wave { --level: 34%; }
+  .hero-in { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; align-items: center; min-height: min(760px, 88vh); padding-block: 48px 0; }
+  .hero p { font-size: 20px; color: #c3d9ef; max-width: 27em; margin: 22px 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .btn-tonal { background: #27537f; color: #e3f0ff; }
+  .hero .fine { font-size: 15px; margin: 18px 0 40px; color: #93b4d6; }
+  .hero-art { align-self: end; display: flex; justify-content: center; }
+
+  .phone { background: #000; border-radius: 34px; padding: 8px; box-shadow: 0 24px 60px rgba(0,0,0,.45); flex: none; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 26px; }
+  .hero .phone { width: min(330px, 74vw); margin-bottom: -130px; }
+
+  .shows { display: grid; gap: 16px; margin-top: 40px; }
+  .show { display: grid; grid-template-columns: 1fr 1.1fr; background: var(--card); border-radius: 40px; overflow: hidden; min-height: 520px; }
+  .show.flip .show-copy { order: 2; }
+  .show-copy { padding: 48px; align-self: center; }
+  .show h3 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; letter-spacing: -.02em; }
+  :lang(fa) .show h3 { line-height: 1.5; }
+  .show p { color: var(--muted); margin: 14px 0 22px; }
+  .show ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .show li { background: var(--card-highest); border-radius: 12px; padding: 7px 14px; font-size: 15px; }
+  .show-art { position: relative; overflow: hidden; background: var(--accent-container); min-height: 440px; }
+  .show-art .phone { position: absolute; width: 270px; top: 56px; border-radius: 25px; padding: 7px; }
+  .show-art .phone img { border-radius: 18px 18px 0 0; }
+  .solo { inset-inline-start: calc(50% - 135px); }
+  .show .back { inset-inline-start: calc(50% - 246px); top: 112px; }
+  .show .front { inset-inline-start: calc(50% - 24px); }
+
+  .mores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; border-radius: 36px; overflow: hidden; margin-top: 16px; }
+  .more { background: var(--card); padding: 32px; border-radius: 8px; }
+  .more h3, .steps h3 { font-size: 21px; line-height: 1.4; }
+  .more p, .steps p { color: var(--muted); font-size: 16px; margin-top: 6px; }
+
+  .own { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .own .sub { margin-bottom: 14px; }
+  .file { background: var(--card); border-radius: 28px; overflow: hidden; direction: ltr; text-align: left; min-width: 0; }
+  .file b { display: block; font: 600 14px var(--body); color: var(--muted); padding: 16px 24px; background: var(--card-high); }
+  .file pre { font: 14px/1.75 ui-monospace, "Roboto Mono", Menlo, Consolas, monospace; padding: 20px 24px 24px; overflow-x: auto; color: #d6d7d1; }
+  .file i { font-style: normal; color: var(--accent-ink); }
+
+  .get { background: var(--accent-container); border-radius: 40px; padding: 48px; }
+  .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 16px; background: var(--accent); font: 700 20px var(--display); margin-bottom: 14px; }
+  .steps p { color: #a9c4e0; }
+  .get .note { color: #a9c4e0; font-size: 15px; margin-top: 18px; }
+
+  #donate .sub { margin-bottom: 28px; }
+  .donate-note { background: #2a1d0b; border-radius: 18px; padding: 14px 18px; color: #f0bd6e; font-size: 13.5px; margin-bottom: 24px; }
+  .coin-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; }
+  .coin-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--card); border-radius: 22px; padding: 14px 20px; }
+  .coin-info { text-align: start; min-width: 0; }
+  .coin-info h3 { font: 700 15px var(--display); }
+  .coin-info .net { font-size: 12px; color: #8a8a92; display: block; margin-top: 2px; }
+  .coin-actions { display: flex; flex-wrap: wrap; gap: 8px; flex: 0 0 auto; }
+  .icon-action { width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; background: var(--card-highest); color: var(--text); border: none; border-radius: 999px; cursor: pointer; transition: transform .25s var(--spring), border-radius .25s var(--spring); }
+  .icon-action svg { width: 18px; height: 18px; }
+  .icon-action:hover { background: #33343a; }
+  .icon-action:active { transform: scale(.92); border-radius: 12px; }
+  .icon-action .ic-check { display: none; }
+  .icon-action.copied { color: var(--accent-ink); }
+  .icon-action.copied .ic-copy { display: none; }
+  .icon-action.copied .ic-check { display: block; }
+  .copy { background: var(--accent); color: var(--on-accent); border: none; border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+  .qr-modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .qr-modal[hidden] { display: none; }
+  .qr-modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.66); }
+  .qr-modal-card { position: relative; width: 100%; max-width: 340px; max-height: calc(100vh - 40px); overflow-y: auto; background: var(--card-high); border-radius: 28px; padding: 26px 22px 22px; text-align: center; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
+  .qr-modal-card h3 { font: 700 18px var(--display); }
+  .qr-modal-card .net { display: block; font-size: 12px; color: #8a8a92; margin: 3px 0 16px; }
+  .qr-modal-card img { width: 220px; height: 220px; max-width: 100%; border-radius: 16px; display: block; margin: 0 auto 16px; }
+  .qr-skeleton { display: none; width: 220px; height: 220px; max-width: 100%; margin: 0 auto 16px; border-radius: 16px; background: linear-gradient(90deg, var(--card) 25%, #232328 37%, var(--card) 63%); background-size: 400% 100%; animation: qrShimmer 1.4s ease infinite; }
+  .qr-modal.qr-loading .qr-modal-card img { display: none; }
+  .qr-modal.qr-loading .qr-skeleton { display: block; }
+  @keyframes qrShimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .qr-skeleton { animation: none; } }
+  .qr-modal-card code { display: block; background: var(--bg); border-radius: 14px; padding: 10px 12px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #c9c9cf; word-break: break-all; user-select: all; margin-bottom: 14px; }
+  .qr-modal-card .copy { width: 100%; padding: 12px 18px; }
+  .qr-modal-close { position: absolute; top: 12px; inset-inline-end: 12px; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; background: var(--card-highest); color: var(--text); border: none; border-radius: 999px; cursor: pointer; }
+  .qr-modal-close svg { width: 16px; height: 16px; }
+  body.modal-open { overflow: hidden; }
+  :lang(fa) .coin-info { direction: ltr; text-align: right; }
+  :lang(fa) .coin-info h3, :lang(fa) #qrModalTitle { font-family: "Space Grotesk", system-ui, sans-serif; }
+  footer { margin-top: 88px; padding: 28px 0; text-align: center; color: var(--muted); font-size: 15px; background: var(--card); }
+
+  @media (max-width: 860px) {
+    section { padding-top: 64px; }
+    .nav-link:not(.gh) { display: none; }
+    .nav-in .btn { padding-inline: 16px; }
+    .hero-in, .show, .own, .steps, .mores { grid-template-columns: minmax(0, 1fr); }
+    .hero-in { min-height: 0; padding-top: 40px; }
+    .hero .fine { margin-bottom: 20px; }
+    .hero .phone { margin-bottom: -260px; }
+    .show.flip .show-copy { order: 0; }
+    .show-copy { padding: 32px 24px; }
+    .show-art { min-height: 460px; }
+    .show-art .phone { width: 220px; top: 28px; }
+    .solo { inset-inline-start: calc(50% - 110px); }
+    .show .back { inset-inline-start: calc(50% - 176px); top: 72px; }
+    .show .front { inset-inline-start: calc(50% - 44px); }
+    .own { gap: 28px; }
+    .get { padding: 32px 24px; }
+    .coin-list { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 420px) { .nav-link.gh { display: none; } .brand { font-size: 0; gap: 0; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Form"><img src="assets/icon.svg" alt="">Form</a>
+    <a class="nav-link" href="#features" data-t="nav.f">Features</a>
+    <a class="nav-link" href="#donate" data-t="nav.d">Donate</a>
+    <a class="nav-link gh" href="https://github.com/TheHHR/FormApp" aria-label="Form on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <div class="lang" role="group" aria-label="Language / زبان"><button type="button" lang="en" data-lang="en">EN</button><button type="button" lang="fa" data-lang="fa" aria-label="فارسی">فا</button></div>
+    <a class="btn btn-primary" href="https://github.com/TheHHR/FormApp/releases/download/v4.3.2/Form-4.3.2.apk" data-t="dl">Download</a>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <svg class="wave" viewBox="0 0 1680 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 V400 H0 Z"/></svg>
+  <div class="wrap hero-in">
+    <div>
+      <h1 data-t="h1">Train hard.<br>Eat right.<br>Own your data.</h1>
+      <p data-t="lead">Form keeps your workouts, meals and health in one Android app, and everything it knows about you in plain files on your phone.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="https://github.com/TheHHR/FormApp/releases/download/v4.3.2/Form-4.3.2.apk" data-t="dlapk">Download for Android</a>
+        <a class="btn btn-tonal btn-lg" href="https://github.com/TheHHR/FormApp" data-t="ghv">View on GitHub</a>
+      </div>
+      <p class="fine" data-t="fine">Free and open source. No ads, no account, no tracking.</p>
+    </div>
+    <div class="hero-art"><div class="phone "><img data-s="home" data-alt="alt.home" src="screenshots/en/home.webp" width="640" height="1422" alt="Form's Home screen: calories left, macros, steps, water and sleep" fetchpriority=high decoding="async"></div></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-t="fh">One app for the whole day</h2>
+    <div class="shows">
+    <article class="show ">
+      <div class="show-copy"><h3 data-t="train.h">Train without watching the clock</h3><p data-t="train.p">Start today's routine and tick off your sets. Rest starts by itself, fills the screen, and buzzes when it's time to lift.</p><ul><li data-t="train.0">Supersets and timed sets</li><li data-t="train.1">Remembers your last weights</li><li data-t="train.2">Timer on the lock screen</li></ul></div>
+      <div class="show-art"><svg class="wave" viewBox="0 0 1680 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 V400 H0 Z"/></svg><div class="phone back"><img data-s="workout" data-alt="alt.workout" src="screenshots/en/workout.webp" width="640" height="1422" alt="A workout in progress: bench press sets with reps and weight" loading=lazy decoding="async"></div><div class="phone front"><img data-s="timer" data-alt="alt.timer" src="screenshots/en/timer.webp" width="640" height="1422" alt="The fullscreen rest timer" loading=lazy decoding="async"></div></div>
+    </article>
+    <article class="show flip">
+      <div class="show-copy"><h3 data-t="eat.h">Know what's left to eat</h3><p data-t="eat.p">One number tells you how much is left today. Log a meal from your library, by hand, or from a photo with AI.</p><ul><li data-t="eat.0">Calories, macros and water</li><li data-t="eat.1">Targets worked out for you</li><li data-t="eat.2">Your own meal library</li></ul></div>
+      <div class="show-art"><svg class="wave" viewBox="0 0 1680 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 V400 H0 Z"/></svg><div class="phone solo"><img data-s="meals" data-alt="alt.meals" src="screenshots/en/meals.webp" width="640" height="1422" alt="Today's meals with calories and macros" loading=lazy decoding="async"></div></div>
+    </article>
+    <article class="show ">
+      <div class="show-copy"><h3 data-t="health.h">Your whole day, not just the gym</h3><p data-t="health.p">Steps, sleep, heart rate, mood, medication and habits, together with your training. Read from Health Connect or typed in by hand.</p><ul><li data-t="health.0">Medication reminders on time</li><li data-t="health.1">Trends and a weekly summary</li><li data-t="health.2">Blood pressure, symptoms, cycle</li></ul></div>
+      <div class="show-art"><svg class="wave" viewBox="0 0 1680 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 V400 H0 Z"/></svg><div class="phone solo"><img data-s="health" data-alt="alt.health" src="screenshots/en/health.webp" width="640" height="1422" alt="Health trends: resting heart rate, mood and the last 7 days" loading=lazy decoding="async"></div></div>
+    </article>
+    <article class="show flip">
+      <div class="show-copy"><h3 data-t="prog.h">See the work add up</h3><p data-t="prog.p">Week, month and year at a glance, the muscles you trained, and every personal record.</p><ul><li data-t="prog.0">Muscle map</li><li data-t="prog.1">Personal records</li><li data-t="prog.2">Progress per exercise</li></ul></div>
+      <div class="show-art"><svg class="wave" viewBox="0 0 1680 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 V400 H0 Z"/></svg><div class="phone back"><img data-s="progress" data-alt="alt.progress" src="screenshots/en/progress.webp" width="640" height="1422" alt="Sets per day this week" loading=lazy decoding="async"></div><div class="phone front"><img data-s="muscles" data-alt="alt.muscles" src="screenshots/en/muscles.webp" width="640" height="1422" alt="Trained muscles on a body map" loading=lazy decoding="async"></div></div>
+    </article>
+    </div>
+    <div class="mores"><div class="more"><h3 data-t="m1.h">1,324 exercises</h3><p data-t="m1.p">Each with an animation, the muscles it works and how to do it. Hide the equipment you don't have, or add your own.</p></div><div class="more"><h3 data-t="m2.h">AI with your own key</h3><p data-t="m2.p">Training reviews, routines from one sentence, meals from a photo. Requests go straight from your phone to the provider you pick.</p></div><div class="more"><h3 data-t="m3.h">Right on your home screen</h3><p data-t="m3.p">A widget, Quick Settings tiles, app shortcuts and workout reminders.</p></div><div class="more"><h3 data-t="m4.h">English and Persian</h3><p data-t="m4.p">Fully right to left in Persian, with Persian digits. Switch any time in Android settings.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap own">
+    <div>
+      <h2 data-t="own.h">Your data is a folder</h2>
+      <p class="sub" data-t="own.p">Form writes six Markdown files to a folder you choose. Open them in any editor, sync them with Syncthing or Drive, or read them in <a href="https://obsidian.md">Obsidian</a>.</p>
+      <p class="sub" data-t="own.q">If you ever leave, you already have everything.</p>
+    </div>
+    <div class="file"><b>Documents/Form/training_logs.md</b><pre><i>## Sun, Dec 27, 2026</i>
+- exercise: "Barbell Bench Press"
+    - sets: 3
+    - weight(kg): 80, 80, 80
+    - reps: 10, 9, 8
+    - routine: Day 1 — Push</pre></div>
+  </div>
+</section>
+
+<section id="get">
+  <div class="wrap">
+    <div class="get">
+      <h2 data-t="get.h">Install it in a minute</h2>
+      <ol class="steps"><li><h3 data-t="s1.h">Download the APK</h3><p data-t="s1.p">About 39 MB, for Android 10 and newer.</p></li><li><h3 data-t="s2.h">Allow the install</h3><p data-t="s2.p">Android asks once if your browser may install apps.</p></li><li><h3 data-t="s3.h">Pick a folder</h3><p data-t="s3.p">Or skip it and Form makes one in Documents.</p></li></ol>
+      <a class="btn btn-primary btn-lg" href="https://github.com/TheHHR/FormApp/releases/download/v4.3.2/Form-4.3.2.apk" data-t="dlapk">Download for Android</a>
+      <p class="note" data-t="get.n">Want automatic updates? Add Form to <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.thehhr.form%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FTheHHR%2FForm%22%2C%22author%22%3A%22TheHHR%22%2C%22name%22%3A%22Form%22%7D">Obtainium</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="donate">
+  <div class="wrap">
+    <h2 data-t="don.h">Support the project</h2>
+    <p class="sub" data-t="don.p">Form is free. If it helps your training, a crypto donation helps its development.</p>
+    <div class="donate-note" data-t="don.n">Send <strong>only on the matching network</strong>. Coins sent on the wrong network are lost. Donations are voluntary and can't be refunded.</div>
+    <div class="coin-list">
+      <div class="coin-row"><div class="coin-info"><h3>Bitcoin (BTC)</h3><span class="net">Bitcoin on-chain</span></div><div class="coin-actions"><button class="icon-action" type="button" data-copy data-addr="bc1pvujwgljmpdmc4897pd6ujwkmycypdfmzeedt3e9nzaw9ghmtr5aqm06hs4" aria-label="Copy Bitcoin address"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><button class="icon-action qr-btn" type="button" data-coin="Bitcoin (BTC)" data-net="Bitcoin on-chain" data-src="assets/btc-qr.png" data-addr="bc1pvujwgljmpdmc4897pd6ujwkmycypdfmzeedt3e9nzaw9ghmtr5aqm06hs4" aria-label="Show Bitcoin QR code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3M20 20h-3M14 20h1"/></svg></button></div></div>
+      <div class="coin-row"><div class="coin-info"><h3>Litecoin (LTC)</h3><span class="net">Litecoin on-chain</span></div><div class="coin-actions"><button class="icon-action" type="button" data-copy data-addr="ltc1p6dufetkpc3ul6fz48vvk37882fwel50hhwwdqsks0yngn3pegzlq9dg46d" aria-label="Copy Litecoin address"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><button class="icon-action qr-btn" type="button" data-coin="Litecoin (LTC)" data-net="Litecoin on-chain" data-src="assets/ltc-qr.png" data-addr="ltc1p6dufetkpc3ul6fz48vvk37882fwel50hhwwdqsks0yngn3pegzlq9dg46d" aria-label="Show Litecoin QR code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3M20 20h-3M14 20h1"/></svg></button></div></div>
+      <div class="coin-row"><div class="coin-info"><h3>Ethereum (ETH) &amp; ERC-20</h3><span class="net">Ethereum — ETH, USDT, USDC…</span></div><div class="coin-actions"><button class="icon-action" type="button" data-copy data-addr="0xEAF538dE44034c96D24F61ad7eaDc477fd7B7ac1" aria-label="Copy Ethereum address"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><button class="icon-action qr-btn" type="button" data-coin="Ethereum (ETH) &amp; ERC-20" data-net="Ethereum — ETH, USDT, USDC…" data-src="assets/eth-qr.png" data-addr="0xEAF538dE44034c96D24F61ad7eaDc477fd7B7ac1" aria-label="Show Ethereum QR code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3M20 20h-3M14 20h1"/></svg></button></div></div>
+      <div class="coin-row"><div class="coin-info"><h3>Solana (SOL) &amp; SPL</h3><span class="net">Solana — SOL, USDT…</span></div><div class="coin-actions"><button class="icon-action" type="button" data-copy data-addr="F2H2YxQZQQBGbk7EGG8EKjbUtLsSjcuzA5fMRJF9W7KS" aria-label="Copy Solana address"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><button class="icon-action qr-btn" type="button" data-coin="Solana (SOL) &amp; SPL" data-net="Solana — SOL, USDT…" data-src="assets/sol-qr.png" data-addr="F2H2YxQZQQBGbk7EGG8EKjbUtLsSjcuzA5fMRJF9W7KS" aria-label="Show Solana QR code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3M20 20h-3M14 20h1"/></svg></button></div></div>
+      <div class="coin-row"><div class="coin-info"><h3>Tron (TRX) &amp; TRC-20</h3><span class="net">TRON — TRX, USDT…</span></div><div class="coin-actions"><button class="icon-action" type="button" data-copy data-addr="TBitYa3rCpBfw5umL7xTD2dXoLkqDaQsTJ" aria-label="Copy Tron address"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><button class="icon-action qr-btn" type="button" data-coin="Tron (TRX) &amp; TRC-20" data-net="TRON — TRX, USDT…" data-src="assets/trx-qr.png" data-addr="TBitYa3rCpBfw5umL7xTD2dXoLkqDaQsTJ" aria-label="Show Tron QR code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3M20 20h-3M14 20h1"/></svg></button></div></div>
+      <div class="coin-row"><div class="coin-info"><h3>TON</h3><span class="net">TON — TON, USDT jettons…</span></div><div class="coin-actions"><button class="icon-action" type="button" data-copy data-addr="UQCV0o2t6lF-wufTPJqhCxUdNhuf3dOyxlJf1N3nnVufAz0z" aria-label="Copy TON address"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><button class="icon-action qr-btn" type="button" data-coin="TON" data-net="TON — TON, USDT jettons…" data-src="assets/ton-qr.png" data-addr="UQCV0o2t6lF-wufTPJqhCxUdNhuf3dOyxlJf1N3nnVufAz0z" aria-label="Show TON QR code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3M20 20h-3M14 20h1"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" id="foot"><strong>Form</strong> v4.3.2 · Made by <a href="https://github.com/TheHHR">TheHHR</a> · <a href="https://github.com/TheHHR/FormApp">Source on GitHub</a></div>
+</footer>
+
+<div class="qr-modal" id="qrModal" hidden>
+  <div class="qr-modal-backdrop" data-qr-close></div>
+  <div class="qr-modal-card" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <button class="qr-modal-close" type="button" aria-label="Close" data-qr-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3 id="qrModalTitle"></h3>
+    <span class="net" id="qrModalNet"></span>
+    <img id="qrModalImg" alt="">
+    <div class="qr-skeleton" aria-hidden="true"></div>
+    <code id="qrModalAddr"></code>
+    <button class="copy" type="button" id="qrModalCopy" data-copy data-t="copy" data-addr="">Copy address</button>
+  </div>
+</div>
+
+<script>
+// English is the page itself; Persian replaces it by key. Both languages share one page, so links and versions can't drift.
+var FA = {
+ "alt.workout": "تمرین در جریان: ست‌های پرس سینه با تکرار و وزن",
+ "alt.timer": "زمان‌سنج استراحت تمام‌صفحه",
+ "train.0": "سوپرست و ست‌های زمانی",
+ "train.1": "وزنه‌های جلسهٔ قبل یادش می‌مونه",
+ "train.2": "تایمر روی صفحهٔ قفل",
+ "train.h": "حواست به تمرین باشه، نه به ساعت",
+ "train.p": "برنامهٔ امروزت رو شروع کن و ست‌ها رو یکی‌یکی تیک بزن. تایمر استراحت خودش راه می‌افته و وقتی نوبت ست بعدی شد، گوشی می‌لرزه.",
+ "alt.meals": "وعده‌های امروز با کالری و ماکروها",
+ "eat.0": "کالری، پروتئین و آب",
+ "eat.1": "هدف روزانه بر اساس بدنت",
+ "eat.2": "لیست غذاهای خودت",
+ "eat.h": "امروز چقدر دیگه جا داری؟",
+ "eat.p": "با یک نگاه می‌بینی چند کالری مونده. غذا رو از لیست خودت انتخاب کن، دستی بنویس، یا ازش عکس بگیر تا هوش مصنوعی حساب کنه.",
+ "alt.health": "روندهای سلامت: ضربان استراحت، حال و ۷ روز گذشته",
+ "health.0": "یادآور دارو، سر ساعت",
+ "health.1": "نمودار و خلاصهٔ هفتگی",
+ "health.2": "فشار خون، علائم، پریود",
+ "health.h": "فقط باشگاه که نیست",
+ "health.p": "قدم، خواب، ضربان قلب، حال‌وهوا، دارو و عادت‌هات کنار تمرین. از Health Connect می‌خونه یا خودت وارد می‌کنی.",
+ "alt.progress": "ست‌های هر روز این هفته",
+ "alt.muscles": "عضلات تمرین‌داده‌شده روی نقشهٔ بدن",
+ "prog.0": "نقشهٔ عضلات",
+ "prog.1": "رکوردها",
+ "prog.2": "پیشرفت هر حرکت",
+ "prog.h": "ببین چقدر جلو رفتی",
+ "prog.p": "هفته، ماه و سالت رو یک‌جا ببین: کدوم عضله‌ها کار کردن و رکوردهات چی بوده.",
+ "m1.h": "۱٬۳۲۴ حرکت",
+ "m1.p": "هر حرکت با انیمیشن، عضله‌های درگیر و توضیح اجرا. وسیله‌ای رو که نداری مخفی کن، یا حرکت خودت رو اضافه کن.",
+ "m2.h": "هوش مصنوعی با کلید خودت",
+ "m2.p": "تمرینت رو بررسی می‌کنه، با یک جمله برنامه می‌سازه و از روی عکس، کالری غذا رو تخمین می‌زنه. درخواست‌ها مستقیم از گوشیت می‌ره به سرویسی که خودت انتخاب کردی.",
+ "m3.h": "بدون باز کردن اپ",
+ "m3.p": "ویجت، دکمه‌های تنظیمات سریع، میان‌بر و یادآور تمرین.",
+ "m4.h": "فارسی و انگلیسی",
+ "m4.p": "نسخهٔ فارسی کاملاً راست‌چینه و عددها هم فارسی‌ان. هر وقت خواستی از تنظیمات اندروید زبان رو عوض کن.",
+ "s1.h": "فایل نصب رو بگیر",
+ "s1.p": "حدود ۳۹ مگابایت، اندروید ۱۰ به بالا.",
+ "s2.h": "اجازهٔ نصب بده",
+ "s2.p": "اندروید یک بار می‌پرسه که مرورگرت اجازه داره برنامه نصب کنه یا نه.",
+ "s3.h": "پوشه رو انتخاب کن",
+ "s3.p": "یا رد کن تا Form خودش توی Documents یکی بسازه.",
+ "nav.f": "امکانات",
+ "nav.d": "حمایت مالی",
+ "dl": "دانلود",
+ "h1": "سنگین تمرین کن.<br>درست غذا بخور.<br>اطلاعاتت مال خودت.",
+ "lead": "تمرین، غذا و سلامتت همه توی یک اپ. هرچی ثبت می‌کنی روی گوشی خودت می‌مونه، توی چند تا فایل ساده.",
+ "dlapk": "دانلود برای اندروید",
+ "ghv": "مشاهده در گیت‌هاب",
+ "fine": "رایگان و متن‌باز. نه تبلیغ داره، نه ثبت‌نام، نه ردیابی.",
+ "alt.home": "صفحهٔ خانهٔ Form: کالری مانده، ماکروها، قدم‌ها، آب و خواب",
+ "fh": "همه‌چیز توی یک اپ",
+ "own.h": "اطلاعاتت توی یک پوشه‌ست",
+ "own.p": "Form همه‌چیز رو توی شش فایل متنی (Markdown) می‌نویسه، توی پوشه‌ای که خودت انتخاب می‌کنی. با هر ویرایشگری بازشون کن، با Syncthing یا Drive سینک کن، یا توی <a href=\"https://obsidian.md\">Obsidian</a> بخون.",
+ "own.q": "اگه یه روز نخواستی ادامه بدی، همهٔ اطلاعاتت مال خودت.",
+ "get.h": "نصبش یک دقیقه‌ست",
+ "get.n": "می‌خوای خودکار آپدیت بشه؟ Form رو به <a href=\"https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.thehhr.form%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FTheHHR%2FForm%22%2C%22author%22%3A%22TheHHR%22%2C%22name%22%3A%22Form%22%7D\">Obtainium</a> اضافه کن.",
+ "don.h": "از Form حمایت کن",
+ "don.p": "Form رایگانه. اگه به دردت خورده، می‌تونی با ارز دیجیتال از ادامهٔ کار حمایت کنی.",
+ "don.n": "<strong>فقط روی شبکهٔ همون آدرس</strong> بفرست. اگه شبکه رو اشتباه انتخاب کنی، پولت از دست می‌ره. حمایت کاملاً دلخواهه و برگشت نداره.",
+ "title": "Form: اپ تمرین، غذا و سلامت برای اندروید",
+ "copy": "کپی آدرس",
+ "copied": "کپی شد"
+};
+var EN = {}, T = {};
+(function () {
+  var foot = document.getElementById("foot");
+  var version = (foot.textContent.match(/v[\d.]+\d/) || [""])[0]; // the release workflow writes it into the English line
+  FA.foot = '<strong>Form</strong> ' + version + ' · کاری از <a href="https://github.com/TheHHR">TheHHR</a> · <a href="https://github.com/TheHHR/FormApp">سورس در گیت‌هاب</a>';
+  foot.setAttribute("data-t", "foot");
+  EN.title = document.title;
+  EN.copied = "Copied";
+  document.querySelectorAll("[data-t]").forEach(function (e) { EN[e.dataset.t] = e.innerHTML; });
+  document.querySelectorAll("[data-alt]").forEach(function (e) { EN[e.dataset.alt] = e.alt; });
+  function apply(lang) {
+    T = lang === "fa" ? FA : EN;
+    document.documentElement.lang = lang; document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+    document.title = T.title;
+    document.querySelectorAll("[data-t]").forEach(function (e) { e.innerHTML = T[e.dataset.t]; });
+    document.querySelectorAll("img[data-s]").forEach(function (e) {
+      var src = "screenshots/" + lang + "/" + e.dataset.s + ".webp";
+      if (e.getAttribute("src") !== src) e.src = src;
+      e.alt = T[e.dataset.alt];
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+  }
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      apply(b.dataset.lang);
+      try { localStorage.setItem("lang", b.dataset.lang); } catch (e) {}
+      history.replaceState(null, "", "?lang=" + b.dataset.lang + location.hash);
+    });
+  });
+  apply(LANG);
+})();
+</script>
+<script>
+function legacyCopy(text) {
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function writeClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).catch(function () { legacyCopy(text); });
+  }
+  legacyCopy(text);
+  return Promise.resolve();
+}
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    writeClipboard(b.getAttribute("data-addr") || "").then(function () {
+      if (b.classList.contains("icon-action")) {
+        b.classList.add("copied");
+        setTimeout(function () { b.classList.remove("copied"); }, 1200);
+      } else {
+        var t = b.textContent; b.textContent = T.copied || "Copied";
+        setTimeout(function () { b.textContent = t; }, 1200);
+      }
+    });
+  });
+});
+
+var qrModal = document.getElementById("qrModal");
+var qrModalTitle = document.getElementById("qrModalTitle");
+var qrModalNet = document.getElementById("qrModalNet");
+var qrModalImg = document.getElementById("qrModalImg");
+var qrModalAddr = document.getElementById("qrModalAddr");
+var qrModalCopy = document.getElementById("qrModalCopy");
+var qrLastFocus = null;
+function closeQrModal() {
+  qrModal.hidden = true;
+  document.body.classList.remove("modal-open");
+  if (qrLastFocus && qrLastFocus.focus) qrLastFocus.focus();
+}
+document.querySelectorAll(".qr-btn").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var coin = b.getAttribute("data-coin");
+    qrLastFocus = b;
+    qrModalTitle.textContent = coin;
+    qrModalNet.textContent = b.getAttribute("data-net");
+    qrModalAddr.textContent = b.getAttribute("data-addr");
+    qrModalCopy.setAttribute("data-addr", b.getAttribute("data-addr"));
+    qrModalImg.alt = coin + " QR code";
+    qrModal.classList.add("qr-loading");
+    qrModal.hidden = false;
+    document.body.classList.add("modal-open");
+    qrModal.querySelector(".qr-modal-close").focus();
+    var reveal = function () { qrModal.classList.remove("qr-loading"); };
+    qrModalImg.onload = reveal;
+    qrModalImg.onerror = reveal;
+    qrModalImg.src = b.getAttribute("data-src");
+    if (qrModalImg.complete) reveal();
+  });
+});
+qrModal.querySelectorAll("[data-qr-close]").forEach(function (el) {
+  el.addEventListener("click", closeQrModal);
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && !qrModal.hidden) closeQrModal();
+});
+</script>
+</body>
+</html>
