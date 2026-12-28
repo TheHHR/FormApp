@@ -5,22 +5,22 @@
 <h3 dir="rtl">اپ تمرین، غذا و سلامت برای اندروید. اطلاعاتت توی چند تا فایل ساده پیش خودت می‌مونه.</h3>
 
 <p>
-  <a href="https://github.com/TheHHR/FormReleases/releases/latest"><img src="https://img.shields.io/github/v/release/TheHHR/FormReleases?style=for-the-badge&color=0a84ff&label=Latest" alt="Latest release" /></a>
-  <a href="https://github.com/TheHHR/FormReleases/releases"><img src="https://img.shields.io/github/downloads/TheHHR/FormReleases/total?style=for-the-badge&color=0f2742&label=Downloads" alt="Downloads" /></a>
+  <a href="https://github.com/TheHHR/FormApp/releases/latest"><img src="https://img.shields.io/github/v/release/TheHHR/FormApp?style=for-the-badge&color=0a84ff&label=Latest" alt="Latest release" /></a>
+  <a href="https://github.com/TheHHR/FormApp/releases"><img src="https://img.shields.io/github/downloads/TheHHR/FormApp/total?style=for-the-badge&color=0f2742&label=Downloads" alt="Downloads" /></a>
   <img src="https://img.shields.io/badge/Android-10%2B-0f2742?style=for-the-badge&logo=android&logoColor=white" alt="Android 10+" />
 </p>
 
 <p>
-  <a href="https://github.com/TheHHR/FormReleases/releases/latest"><img src="docs/badges/get-it-on-github.png" alt="Get it on GitHub" height="56" /></a>
+  <a href="https://github.com/TheHHR/FormApp/releases/latest"><img src="docs/badges/get-it-on-github.png" alt="Get it on GitHub" height="56" /></a>
   &nbsp;
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.thehhr.form%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FTheHHR%2FFormReleases%22%2C%22author%22%3A%22TheHHR%22%2C%22name%22%3A%22Form%22%7D"><img src="docs/badges/get-it-on-obtainium.png" alt="Get it on Obtainium" height="56" /></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.thehhr.form%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FTheHHR%2FFormApp%22%2C%22author%22%3A%22TheHHR%22%2C%22name%22%3A%22Form%22%7D"><img src="docs/badges/get-it-on-obtainium.png" alt="Get it on Obtainium" height="56" /></a>
 </p>
 
 [English](README.md) · **فارسی**
 
 <p dir="rtl"><b>بدون تبلیغ · بدون ثبت‌نام · بدون ردیابی</b></p>
 
-<p dir="rtl"><a href="https://thehhr.github.io/FormReleases/?lang=fa">سایت</a> · <a href="media/form-presentation_fa.mp4">ویدیوی معرفی</a> · <a href="https://github.com/TheHHR/FormReleases/releases/latest">دانلود</a> · <a href="https://thehhr.github.io/FormReleases/?lang=fa#donate">حمایت مالی</a></p>
+<p dir="rtl"><a href="https://thehhr.github.io/FormApp/?lang=fa">سایت</a> · <a href="media/form-presentation_fa.mp4">ویدیوی معرفی</a> · <a href="https://github.com/TheHHR/FormApp/releases/latest">دانلود</a> · <a href="https://thehhr.github.io/FormApp/?lang=fa#donate">حمایت مالی</a></p>
 
 </div>
 
@@ -106,11 +106,11 @@
 
 ## 📦 دانلود و نصب
 
-۱. فایل APK رو از <a href="https://github.com/TheHHR/FormReleases/releases/latest">صفحهٔ دانلود</a> بگیر (حدود ۳۹ مگابایت، اندروید ۱۰ به بالا).<br>
+۱. فایل APK رو از <a href="https://github.com/TheHHR/FormApp/releases/latest">صفحهٔ دانلود</a> بگیر (حدود ۳۹ مگابایت، اندروید ۱۰ به بالا).<br>
 ۲. وقتی اندروید پرسید، اجازهٔ نصب بده.<br>
 ۳. پوشه رو انتخاب کن، یا رد کن تا Form خودش یکی بسازه.
 
-برای آپدیت خودکار، Form رو به <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.thehhr.form%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FTheHHR%2FFormReleases%22%2C%22author%22%3A%22TheHHR%22%2C%22name%22%3A%22Form%22%7D">Obtainium</a> اضافه کن. از بخش «درباره» توی تنظیمات اپ هم می‌تونی آپدیت‌ها رو چک کنی.
+برای آپدیت خودکار، Form رو به <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.thehhr.form%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FTheHHR%2FFormApp%22%2C%22author%22%3A%22TheHHR%22%2C%22name%22%3A%22Form%22%7D">Obtainium</a> اضافه کن. از بخش «درباره» توی تنظیمات اپ هم می‌تونی آپدیت‌ها رو چک کنی.
 
 ## 🛠️ برای توسعه‌دهنده‌ها
 
@@ -118,7 +118,7 @@
 
 ## 💙 حمایت
 
-اگه Form به دردت خورده، می‌تونی <a href="https://thehhr.github.io/FormReleases/?lang=fa#donate">از ادامهٔ کار حمایت کنی</a>.
+اگه Form به دردت خورده، می‌تونی <a href="https://thehhr.github.io/FormApp/?lang=fa#donate">از ادامهٔ کار حمایت کنی</a>.
 
 ## 🙏 تشکر
 
