@@ -1,29 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Form: training, food and health tracker for Android</title>
-<meta name="description" content="A free Android app for workouts, meals and health. No ads, no accounts, no tracking. Your data stays in plain files on your phone. In English and Persian.">
-<meta property="og:title" content="Form: training, food and health">
-<meta property="og:description" content="A free Android tracker. No ads, no accounts, no tracking.">
+<title>Form: اپ تمرین، غذا و سلامت برای اندروید</title>
+<meta name="description" content="اپ رایگان اندروید برای تمرین، غذا و سلامت. بدون تبلیغ، بدون حساب، بدون ردیابی. هرچی ثبت می‌کنی روی گوشی خودت می‌مونه، توی چند تا فایل ساده. فارسی و انگلیسی.">
+<meta property="og:title" content="Form: تمرین، غذا و سلامت">
+<meta property="og:description" content="اپ رایگان برای تمرین، غذا و سلامت. بدون تبلیغ، بدون حساب، بدون ردیابی.">
 <meta property="og:image" content="https://thehhr.github.io/FormApp/assets/og-banner.jpg?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Form, a training, food and health tracker for Android">
+<meta property="og:image:alt" content="Form، اپ تمرین، غذا و سلامت برای اندروید">
 <meta property="og:url" content="https://thehhr.github.io/FormApp/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="canonical" href="https://thehhr.github.io/FormApp/">
-<link rel="alternate" hreflang="en" href="https://thehhr.github.io/FormApp/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://thehhr.github.io/FormApp/">
 <link rel="alternate" hreflang="fa" href="https://thehhr.github.io/FormApp/?lang=fa">
+<link rel="alternate" hreflang="en" href="https://thehhr.github.io/FormApp/?lang=en">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <script>
-// Language: the link (?lang=fa), then the last choice, then the browser's.
+// Language: the link (?lang=en), then the last choice, then Farsi (the default).
 var LANG = new URLSearchParams(location.search).get("lang");
 try { LANG = LANG || localStorage.getItem("lang"); } catch (e) {}
-LANG = (LANG || navigator.language || "en").slice(0, 2) === "fa" ? "fa" : "en";
+LANG = (LANG || "fa").slice(0, 2) === "fa" ? "fa" : "en";
 document.documentElement.lang = LANG; document.documentElement.dir = LANG === "fa" ? "rtl" : "ltr";
 </script>
 <style>
@@ -378,7 +379,7 @@ var EN = {}, T = {};
   var version = (foot.textContent.match(/v[\d.]+\d/) || [""])[0]; // the release workflow writes it into the English line
   FA.foot = '<strong>Form</strong> ' + version + ' · کاری از <a href="https://github.com/TheHHR">TheHHR</a> · <a href="https://github.com/TheHHR/FormApp">سورس در گیت‌هاب</a>';
   foot.setAttribute("data-t", "foot");
-  EN.title = document.title;
+  EN.title = "Form: training, food and health tracker for Android";
   EN.copied = "Copied";
   document.querySelectorAll("[data-t]").forEach(function (e) { EN[e.dataset.t] = e.innerHTML; });
   document.querySelectorAll("[data-alt]").forEach(function (e) { EN[e.dataset.alt] = e.alt; });
